@@ -179,6 +179,10 @@ if [ ! "$reconnect" ]; then
     -usb -device usb-ehci,id=ehci1 \
     -device usb-tablet,bus=ehci0.0 \
     -device usb-kbd,bus=ehci1.0 \
+    -chardev spicevmc,id=usbredir0,name=usbredir \
+    -device usb-redir,chardev=usbredir0,id=redir0 \
+    -chardev spicevmc,id=usbredir1,name=usbredir \
+    -device usb-redir,chardev=usbredir1,id=redir1 \
     $usb_args & QEMU_PID=$!
 
   # Wait a bit and check if the QEMU process still exists
